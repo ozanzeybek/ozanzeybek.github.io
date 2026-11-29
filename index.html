@@ -494,7 +494,11 @@
           <p><a href="https://ozanoyunbozan.blogspot.com/" data-tr="Oyunbozan’a git">Visit Oyunbozan</a></p>
         </div>
         <details class="blog-archive" id="oyunbozan-archive">
-          <summary data-tr="Oyunbozan blog arşivi · 130 yazı">Oyunbozan blog archive · 130 posts</summary>
+          {% assign blog_count = 0 %}
+          {% for year in site.data.oyunbozan %}
+            {% assign blog_count = blog_count | plus: year.posts.size %}
+          {% endfor %}
+          <summary data-tr="Oyunbozan blog arşivi · {{ blog_count }} yazı">Oyunbozan blog archive · {{ blog_count }} posts</summary>
           {% for year in site.data.oyunbozan %}
           <details class="blog-year">
             <summary>{{ year.year | escape }} · {{ year.posts.size }}</summary>
