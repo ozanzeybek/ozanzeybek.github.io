@@ -571,7 +571,14 @@
             {% else %}
             <h3><a href="{{ post.url | escape }}">{{ post.title | escape }}</a></h3>
             {% endif %}
-            <p class="writing-meta"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y' }}</time>{% if post.credit %} · {{ post.credit | escape }}{% endif %}</p>
+            <p class="writing-meta">
+              {% if post.date.size == 4 %}
+              {{ post.date | escape }}
+              {% else %}
+              <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y' }}</time>
+              {% endif %}
+              {%- if post.credit %} · {{ post.credit | escape }}{% endif %}
+            </p>
           </li>
           {% endfor %}
         </ul>
