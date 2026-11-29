@@ -101,6 +101,14 @@
     .writing-meta { color: var(--muted); font-size: .82rem; margin-top: .3rem; }
     .writing-body { margin-top: .8rem; }
     .writing-body p + p { margin-top: .65rem; }
+    .blog-archive { margin: 0 0 1.5rem; border: 1px solid var(--line); }
+    .blog-archive > summary, .blog-year > summary { color: var(--green); cursor: pointer; }
+    .blog-archive > summary { padding: .85rem 1rem; background: var(--sage); font-weight: 650; }
+    .blog-year { margin: 0 1rem; padding: .5rem 0; }
+    .blog-year + .blog-year { border-top: 1px solid var(--line); }
+    .blog-year > summary { font-size: 1rem; font-weight: 650; }
+    .blog-year > ul { margin: .45rem 0 .3rem; padding-inline-start: 1.4rem; }
+    .blog-year li + li { margin-top: .3rem; }
     .media-primary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem; margin-bottom: 2rem; }
     .media-card { padding: clamp(1rem, 4vw, 2rem); background: var(--sage); border: 1px solid #c5d1c4; }
     .media-card h3 { margin-block: .35rem .6rem; }
@@ -483,8 +491,21 @@
       <div class="wrap">
         <div class="section-heading">
           <h2 id="writing-heading" data-tr="Yazılar">Writing</h2>
-          <p><a href="https://ozanoyunbozan.blogspot.com/" data-tr="Oyunbozan arşivi">Oyunbozan archive</a></p>
+          <p><a href="https://ozanoyunbozan.blogspot.com/" data-tr="Oyunbozan’a git">Visit Oyunbozan</a></p>
         </div>
+        <details class="blog-archive" id="oyunbozan-archive">
+          <summary data-tr="Oyunbozan blog arşivi · 130 yazı">Oyunbozan blog archive · 130 posts</summary>
+          {% for year in site.data.oyunbozan %}
+          <details class="blog-year">
+            <summary>{{ year.year | escape }} · {{ year.posts.size }}</summary>
+            <ul lang="tr">
+              {% for post in year.posts %}
+              <li><a href="{{ post.url | escape }}">{{ post.title | escape }}</a></li>
+              {% endfor %}
+            </ul>
+          </details>
+          {% endfor %}
+        </details>
         <ul class="writing-list">
           {% assign writings = site.data.writing | sort: 'date' | reverse %}
           {% for post in writings %}
