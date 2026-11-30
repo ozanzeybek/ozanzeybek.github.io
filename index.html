@@ -99,6 +99,8 @@
     .writing-list h3, .writing-list summary { font-family: var(--serif); font-size: 1.32rem; line-height: 1.25; }
     .writing-list summary { cursor: pointer; color: var(--green); }
     .writing-meta { color: var(--muted); font-size: .82rem; margin-top: .3rem; }
+    .writing-edition { margin-top: .75rem; }
+    .writing-edition a { font-family: var(--serif); font-size: 1.05rem; line-height: 1.25; }
     .writing-body { margin-top: .8rem; }
     .writing-body p + p { margin-top: .65rem; }
     .blog-archive { margin: 0 0 1.5rem; border: 1px solid var(--line); }
@@ -151,7 +153,7 @@
       <a class="wordmark" href="#top">Sezai Ozan Zeybek</a>
       <nav aria-label="Main navigation" data-tr-aria="Ana menü">
         <a href="#publications" data-tr="Yayınlar">Publications</a>
-        <a href="#writing" data-tr="Yazılar">Writing</a>
+        <a href="#writing" data-tr="Basın ve blog">Press &amp; blog</a>
         <a href="#media" data-tr="Podcast ve video">Podcasts &amp; video</a>
         <a href="#cv">CV</a>
         <button class="language" id="language" type="button" lang="tr" hidden>Türkçe</button>
@@ -491,7 +493,7 @@
     <section class="section" id="writing" aria-labelledby="writing-heading">
       <div class="wrap">
         <div class="section-heading">
-          <h2 id="writing-heading" data-tr="Yazılar">Writing</h2>
+          <h2 id="writing-heading" data-tr="Basın ve blog">Press &amp; blog</h2>
           <p><a href="https://ozanoyunbozan.blogspot.com/" data-tr="Oyunbozan’a git">Visit Oyunbozan</a></p>
         </div>
         <details class="blog-archive" id="oyunbozan-archive">
@@ -531,6 +533,12 @@
               {% endif %}
               {%- if post.credit %} · {{ post.credit | escape }}{% endif %}
             </p>
+            {% if post.alternate %}
+            <div class="writing-edition" lang="{{ post.alternate.lang | escape }}">
+              <a href="{{ post.alternate.url | escape }}">{{ post.alternate.title | escape }}</a>
+              <p class="writing-meta"><time datetime="{{ post.alternate.date | date: '%Y-%m-%d' }}">{{ post.alternate.date | date: '%Y' }}</time> · {{ post.alternate.credit | escape }}</p>
+            </div>
+            {% endif %}
           </li>
           {% endfor %}
         </ul>
