@@ -76,7 +76,7 @@
     .eyebrow { color: var(--rust); font-size: .77rem; font-weight: 700; letter-spacing: .115em; text-transform: uppercase; line-height: 1.4; }
     h1 { font-size: clamp(3.8rem, 8.7vw, 7.9rem); letter-spacing: -.086em; margin-block: .65rem 1.15rem; }
     .intro { max-width: 33rem; color: var(--muted); font-size: clamp(1rem, 2vw, 1.23rem); }
-    .hero-contact { margin-top: .9rem; font-size: .9rem; overflow-wrap: anywhere; }
+    .hero-contact { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-top: .9rem; font-size: .9rem; overflow-wrap: anywhere; }
     .hero-links { display: flex; gap: .8rem 1.2rem; align-items: center; flex-wrap: wrap; margin-top: 1.7rem; font-size: .88rem; font-weight: 650; }
     .button { display: inline-block; background: var(--green); color: var(--white); padding: .65rem .9rem; text-decoration: none; }
     .button:hover { background: var(--rust); color: var(--white); }
@@ -188,7 +188,10 @@
         <p class="eyebrow" data-tr="Beşerî coğrafyacı · Berlin">Social science and humanities scholar · Berlin</p>
         <h1>Sezai Ozan<br>Zeybek</h1>
         <p class="intro" data-tr="Beşerî coğrafya ve politik ekoloji alanlarında çalışıyorum. Araştırmalarım, siyasal şiddetin ve ekolojik dönüşümlerin insanlar ve diğer canlılar için gündelik yaşamı nasıl şekillendirdiğine odaklanıyor.">I work across human geography and political ecology. My research examines how political violence and ecological change shape everyday life for humans and other species.</p>
-        <p class="hero-contact"><a href="mailto:zeybek@ash-berlin.eu">zeybek@ash-berlin.eu</a></p>
+        <p class="hero-contact">
+          <a href="mailto:zeybek@ash-berlin.eu">zeybek@ash-berlin.eu</a>
+          <a href="https://www.instagram.com/sezaiozanzeybek/">Instagram</a>
+        </p>
         <div class="hero-links">
           <a class="button" href="#publications" data-tr="Yayın arşivine git">Browse publications</a>
           <a href="#media" data-tr="Dinle ve izle">Listen and watch</a>
